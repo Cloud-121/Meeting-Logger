@@ -1,0 +1,51 @@
+{
+  "name": "meeting-taker",
+  "version": "1.0.0",
+  "description": "Discord meeting bot for Gulf Coast Mesh weekly meetings.",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "start": "tsx src/index.ts",
+    "deploy:commands": "tsx src/deploy-commands.ts",
+    "lint": "eslint .",
+    "app": "tsx src/app/interactiveCli.ts",
+    "app:web": "concurrently \"tsx src/app/server.ts\" \"vite --config src/app/client/vite.config.ts --host 127.0.0.1 --port 5180 --strictPort\"",
+    "app:web:prod": "vite build --config src/app/client/vite.config.ts && EXPORT_APP_SERVE_CLIENT=true tsx src/app/server.ts",
+    "app:server": "tsx src/app/server.ts",
+    "export:meeting": "tsx src/exporter/cli.ts export",
+    "transcribe:meeting": "tsx src/exporter/cli.ts transcribe",
+    "summarize:meeting": "tsx src/exporter/cli.ts summarize",
+    "normalize:meeting": "tsx src/exporter/cli.ts normalize"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@discordjs/voice": "^0.19.2",
+    "@inquirer/prompts": "^8.4.3",
+    "cron": "^4.4.0",
+    "discord.js": "^14.26.4",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "openai": "^6.38.0",
+    "opusscript": "^0.0.8",
+    "prism-media": "^1.3.5"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.9.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.2",
+    "concurrently": "^9.2.1",
+    "eslint": "^10.4.0",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "tsx": "^4.22.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.59.4",
+    "vite": "^8.0.13"
+  }
+}
